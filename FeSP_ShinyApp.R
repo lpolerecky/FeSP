@@ -16,15 +16,15 @@ DATA_FOLDER   <- "/Users/Poler001/3_github/FeSP/data/"
 OUTPUT_FOLDER <- "/Users/Poler001/Desktop/FeSP/"
 
 # load functions from an external file (to keep things tidy)
-source("FeSP_functions.R")
+source("fun/FeSP_functions.R")
 
 # load parameters from an external file (this can be changed depending on the
 # datasets we want to analyze)
-source("FeSP_parms_pH7373.R")
-# source("FeSP_parms_pH7383.R")
-# source("FeSP_parms_pH8373.R")
-# source("FeSP_parms_pH8383.R")
-# source("FeSP_parms_buffer.R")
+# source("par/FeSP_parms_pH7373.R")
+# source("par/FeSP_parms_pH7383.R")
+# source("par/FeSP_parms_pH8373.R")
+# source("par/FeSP_parms_pH8383.R")
+ source("par/FeSP_parms_buffer.R")
 
 ## NO NEED TO CHANGE BELOW HERE
 
@@ -61,7 +61,7 @@ for(i in 1:length(data_files)){
 # define the main shiny GUI
 ui <- fluidPage(
   
-  h4(paste0("FeSPmodel-",substring(data_files[1],1,6))),
+  h4(paste0("FeSP model for dataset ",substring(data_files[1],1,6))),
   
   sidebarLayout(
     sidebarPanel(width = 4,
@@ -70,70 +70,70 @@ ui <- fluidPage(
         
         tabPanel("Common Parameters",
                fluidRow(
-                 column(4,helpText(strong("Sulfidation 1")),
+                 column(4,helpText(strong("Experimental")),
                         numericInput(inputId="tau", 
-                                     label = "tau=V/Q (min)",
+                                     label = "tau=V/Q",
                                      min = 10, max = 60, step = 1, 
                                      value = default.pars$tau),
-                        numericInput(inputId="n", 
-                                     label = "n",
-                                     min = 0, max = 1, step = 0.01, 
-                                     value = default.pars$n),
+                        numericInput(inputId="Sin", 
+                                     label = "S_in",
+                                     min = 0, max = 2, step = 0.01, 
+                                     value = default.pars$Sin),
+                        numericInput(inputId="PS_interference", 
+                                     label = "P/S-interference",
+                                     min = -0.003, max = 0.003, step = 0.0001,
+                                     value = default.pars$PS_interference)
+                        ),
+                 column(4,helpText(strong("S removal")),
+                        numericInput(inputId="log_kFeOOH", 
+                                     label = "log k_FeOOH",
+                                     min = -10, max = 2, step = 0.01, 
+                                     value = default.pars$log_kFeOOH),
+                        numericInput(inputId="log_kSads", 
+                                     label = "log k_Sads",
+                                     min = -10, max = 1, step = 0.1, 
+                                     value = default.pars$log_kSads),
+                        numericInput(inputId="log_kSads2kdes", 
+                                     label = "log (k_Sads / k_Sdes)",
+                                     min = -10, max = 1, step = 0.1, 
+                                     value = default.pars$log_kSads2kdes),
                         numericInput(inputId="m", 
                                      label = "m",
                                      min = 0, max = 5, step = 0.01, 
                                      value = default.pars$m),
+                        numericInput(inputId="n", 
+                                     label = "n",
+                                     min = 0, max = 1, step = 0.01, 
+                                     value = default.pars$n),
                         numericInput(inputId="y", 
                                      label = "y",
                                      min = 0, max = 2, step = 0.01, 
                                      value = default.pars$y)
                         ),
-                 column(4,helpText(strong("Sulfidation 2")),
-                        numericInput(inputId="log_kSads2kdes", 
-                                     label = "log(kSads/kSdes)",
-                                     min = -10, max = 1, step = 0.1, 
-                                     value = default.pars$log_kSads2kdes),
-                        numericInput(inputId="log_kSads", 
-                                     label = "log(kSads)",
-                                     min = -10, max = 1, step = 0.1, 
-                                     value = default.pars$log_kSads),
-                        numericInput(inputId="log_kFeOOH", 
-                                     label = "log(kFeOOH)",
-                                     min = -10, max = 2, step = 0.01, 
-                                     value = default.pars$log_kFeOOH),
-                        numericInput(inputId="Sin", 
-                                     label = "Sin",
-                                     min = 0, max = 2, step = 0.01, 
-                                     value = default.pars$Sin)
-                        ),
                  column(4,helpText(strong("P release")),
-                        numericInput(inputId="kPads2kdes", 
-                                     label = "kPads/kPdes",
-                                     min = 0, max = 1, step = 0.01, 
-                                     value = default.pars$kPads2kdes),
                         numericInput(inputId="log_kPads", 
-                                     label = "log(kPads)",
+                                     label = "log k_Pads",
                                      min = -10, max = 1, step = 0.01, 
                                      value = default.pars$log_kPads),
+                        numericInput(inputId="kPads2kdes", 
+                                     label = "k_Pads / k_Pdes",
+                                     min = 0, max = 1, step = 0.01, 
+                                     value = default.pars$kPads2kdes),
                         numericInput(inputId="log_kligex.fast", 
-                                     label = "log(kligex.fast)",
-                                     min = -10, max = 1, step = 0.001, 
+                                     label = "log k_ligex.fast",
+                                     min = -10, max = 1, step = 0.01, 
                                      value = default.pars$log_kligex.fast),
                         numericInput(inputId="log_kligex.slow", 
-                                     label = "log(kligex.slow)",
-                                     min = -10, max = 1, step = 0.001, 
-                                     value = default.pars$log_kligex.slow),
-                        numericInput(inputId="PS_interference", 
-                                     label = "P/S-interference",
-                                     min = -0.003, max = 0.003, step = 0.0001,
-                                     value = default.pars$PS_interference)
+                                     label = "log k_ligex.slow",
+                                     min = -10, max = 1, step = 0.01, 
+                                     value = default.pars$log_kligex.slow)
                         )
                )
       ),
       
       tabPanel("Data-specific parameters",
                fluidRow(
-                 column(3,helpText(strong("FeOOH.ini (mM)")),
+                 column(3,helpText(strong("FeOOH_ini")),
                         numericInput(inputId="FeOOH.ini.1", label = NULL, 
                                      min = 0, max = 20, step = 0.1, 
                                      value = pars1$FeOOH.ini),
@@ -150,7 +150,7 @@ ui <- fluidPage(
                                      min = 0, max = 20, step = 0.1, 
                                      value = pars5$FeOOH.ini)
                  ),
-                 column(3,helpText(strong("P.ini (mM)")),
+                 column(3,helpText(strong("P_ini")),
                         numericInput(inputId="P.ini.1", label = NULL,
                                      min = 0, max = 0.02, step = 0.001, 
                                      value = pars1$P.ini),
@@ -167,7 +167,7 @@ ui <- fluidPage(
                                      min = 0, max = 0.02, step = 0.001, 
                                      value = pars5$P.ini)
                  ),
-                 column(3,helpText(strong("Pads.ini (mM)")),
+                 column(3,helpText(strong("Pads_ini")),
                         numericInput(inputId="Pads.ini.1", label = NULL,
                                      min = 0, max = 0.2, step = 0.01, 
                                      value = pars1$Pads.ini),
@@ -184,7 +184,7 @@ ui <- fluidPage(
                                      min = 0, max = 0.2, step = 0.01, 
                                      value = pars5$Pads.ini)
                  ),
-                 column(3,helpText(strong("x.fast")),
+                 column(3,helpText(strong("x (fast/total)")),
                         numericInput(inputId="x.fast.1", label = NULL,
                                      min = 0, max = 1, step = 0.01, 
                                      value = pars1$x.fast),
@@ -206,42 +206,76 @@ ui <- fluidPage(
       
       tabPanel("Display",
                fluidRow(
-                 column(3,
+                 column(4,
                         prettyCheckboxGroup(inputId="disp_datasets",
                                             choices = data_files,
                                             label = strong("Datasets"),
                                             selected = data_files[c(1,4)])
                  ),
-                 column(3,
+                 column(4,
                         prettyCheckboxGroup(inputId="disp_variables",  
                                             choices = c("FeOOH", "S", 
                                                         "Sads", "P",
                                                         "Pads.fast", 
                                                         "Pads.slow"),
-                                            label = strong("Variables (mM)"),
+                                            label = strong("State variables"),
                                             selected = c("S", "P"))
                  ),
-                 column(3,
-                        prettyCheckboxGroup(inputId="disp_rates1",  
+                 column(4,
+                        prettyCheckboxGroup(inputId="disp_rates",  
                                             choices = c("R.FeOOH",
-                                                        "R.Pads",
-                                                        "R.Pstoi",
-                                                        "R.Pdes.slow",
-                                                        "R.Pdes.fast"),
-                                            label = strong("Rates 1 (mM/min)"),
-                                            selected = NULL)
-                 ),
-                 column(3,
-                        prettyCheckboxGroup(inputId="disp_rates2",  
-                                            choices = c("R.ligex.slow",
-                                                        "R.ligex.fast",
                                                         "R.Sads",
-                                                        "R.Sdes"),
-                                            label = strong("Rates 2 (mM/min)"),
+                                                        "R.Sdes",
+                                                        "R.Pstoi",
+                                                        "R.Pads",
+                                                        "R.Pdes.fast",
+                                                        "R.Pdes.slow",
+                                                        "R.ligex.fast",
+                                                        "R.ligex.slow"),
+                                            label = strong("Rates"),
                                             selected = NULL)
                  )
                )
+      ),
+      
+      tabPanel("Units",
+               tags$table(
+                 class = "table table-condensed",
+                 tags$thead(
+                   tags$tr(
+                     tags$th("Quantity"),
+                     tags$th("Unit")
+                   )
+                 ),
+                 tags$tbody(
+                   tags$tr(tags$td("tau"), 
+                           tags$td("min")),
+                   tags$tr(tags$td("n, m, y, x"), 
+                           tags$td("Dimensionless")),
+                   tags$tr(tags$td("state variables: FeOOH, S, Sads, P, Pads.fast, Pads.slow"), 
+                           tags$td("mM")),
+                   tags$tr(tags$td("S_in, FeOOH_ini, P_ini, Pads_ini"), 
+                           tags$td("mM")),
+                   tags$tr(tags$td("rates: R.FeOOH, R.Sads, ..., 
+R.ligex.slow"), 
+                           tags$td("mM min\u207B\u00B9")),
+                   tags$tr(tags$td("rate coefficients: k_FeOOH, k_Sads, k_Pads, k_ligex.fast, k_ligex.slow"),
+                           tags$td("mM\u207B\u00B9 min\u207B\u00B9")),
+                   tags$tr(tags$td("rate coefficient ratios: k_Sads / k_Sdes, k_Pads / k_Pdes"), 
+                           tags$td("mM\u207B\u00B9")),
+                   tags$tr(tags$td("P/S-interference"), 
+                           tags$td("molP / molS"))
+                 )
+               ),
+               tags$thead(
+                 tags$tr(
+                   tags$th("Footnotes:")
+                 )
+               ),
+               p("1. for the log-transformed constants, the units belong to the underlying constants, not to their logarithms."),
+               p("2. log refers to log10")
       )
+      
       
     ) # end of tabsetPanel, now next element in the sidebarPanel
     
@@ -367,7 +401,7 @@ server <- function(input, output) {
     out5[,"P"] <- out5[,"P"] + out5[,"S"]*PS_interference
     
     # figure out which variables/rates to display
-    w <- c(input$disp_variables, input$disp_rates1, input$disp_rates2)
+    w <- c(input$disp_variables, input$disp_rates)
 
     # figure out which data to display (experimental and model)
     ind <- match(input$disp_datasets, data_files)

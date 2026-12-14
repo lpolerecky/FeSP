@@ -2,10 +2,13 @@
 # written by L. Polerecky, 17-04-2022, updates in Dec-2026
 
 # specify dataset, based on the combination of pH
-dataset <- 7373
+#dataset <- 7373
 #dataset <- 7383
 #dataset <- 8373
-#dataset <- 8383
+dataset <- 8383
+
+# folder with experimental data
+DATA_FOLDER <- "/Users/Poler001/3_github/FeSP/data/"
 
 # load model and auxiliary functions
 source("FeSP_model.R")
@@ -19,13 +22,13 @@ reactor <- c(1,2,3,4,5)
 
 # specify which results you want to display
 # separated based on figures in the manuscript
-plot_Fig2   <- TRUE
-plot_Fig4   <- TRUE
-plot_Fig5   <- TRUE
+plot_Fig2   <- FALSE
+plot_Fig4   <- FALSE
+plot_Fig5   <- FALSE
 plot_FigS8  <- TRUE
 plot_FigS9  <- TRUE
-plot_FigS10 <- TRUE
-plot_FigS11 <- TRUE
+plot_FigS10 <- FALSE
+plot_FigS11 <- FALSE
 
 ### NO NEED TO MAKE CHANGES BELOW HERE
 
@@ -229,7 +232,9 @@ if (plot_FigS8){
                  "R.FeOOH", "R.Pads", "R.Pdes.slow",
                  "R.Pdes.fast", "R.Pstoi", "R.ligex.slow",
                  "R.ligex.fast", "R.Sads", "R.Sdes"), 
-       ylab = c(rep("uM",3), rep("uM/min", 9)),
+       ylab = c(rep(expression(mu * "M"),3), 
+                rep(expression(mu * "M / min"), 9)),
+       xlab = "time (min)",
        col = cols[reactor],
        mfrow = c(4,3), lty=1, lwd=2)
   legend('topright', 

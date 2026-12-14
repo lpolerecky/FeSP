@@ -1,9 +1,6 @@
 # model parameters and other relevant variables
 # see below for units of the rate constants
 
-# folder with experimental data
-DATA_FOLDER <- "/Users/Poler001/3_github/FeSP/FeSP/data/"
-
 # output time points
 outtimes    <- seq(from = 0, to = 450, length.out = 250)  # time in minutes
 
