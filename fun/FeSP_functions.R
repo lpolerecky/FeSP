@@ -168,3 +168,16 @@ add_simulation_column <- function(df, simulation) {
     dplyr::select(simulation, everything())
 }
 
+# apply the interference in the measured P based on S in the solution (LP)
+add_PS_interference <- function(o, parms){
+  o[, "P"] <- o[, "P"] + o[, "S"] * parms["PS_interference"]
+  return(o)
+}
+
+# Units of the state variables and rates are M and M/min, but it is better to
+# present them in uM and uM/min, respectively. (LP)
+convert_units <- function(o){
+  # everything except column1 = time
+  o[, -1] <- o[, -1] * 1e6
+  return(o)
+}

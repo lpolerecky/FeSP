@@ -5,28 +5,40 @@
 #dataset <- 7373
 #dataset <- 7383
 #dataset <- 8373
-dataset <- 8383
+#dataset <- 8383
 
-# folder with experimental data
-DATA_FOLDER <- "/Users/Poler001/3_github/FeSP/data/"
+# folder with input experimental data (absolute path)
+DATA_FOLDER   <- "/Users/Poler001/3_github/FeSP/data/"
+
+# load functions from an external file (to keep things tidy)
+source("fun/FeSP_functions.R")
+
+# load parameters from an external file (this can be changed depending on the
+# datasets we want to analyze)
+source("par/FeSP_parms_pH7373.R")
+# source("par/FeSP_parms_pH7383.R")
+# source("par/FeSP_parms_pH8373.R")
+# source("par/FeSP_parms_pH8383.R")
+#source("par/FeSP_parms_buffer.R")
+
 
 # load model and auxiliary functions
-source("FeSP_model.R")
-source("FeSP_aux.R")
+#source("FeSP_model.R")
+#source("FeSP_aux.R")
 
 # load model parameters
-source("FeSP_parms.R")
+#source("FeSP_parms.R")
 
 # settings or flags for plotting results
 reactor <- c(1,2,3,4,5)
 
 # specify which results you want to display
 # separated based on figures in the manuscript
-plot_Fig2   <- FALSE
+plot_Fig2   <- TRUE
 plot_Fig4   <- FALSE
 plot_Fig5   <- FALSE
-plot_FigS8  <- TRUE
-plot_FigS9  <- TRUE
+plot_FigS8  <- FALSE
+plot_FigS9  <- FALSE
 plot_FigS10 <- FALSE
 plot_FigS11 <- FALSE
 
