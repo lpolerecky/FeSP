@@ -1,11 +1,11 @@
-# functions required to run the FeSP model as a shiny app
-# model function written by L. Polerecky, 17-04-2022
-# additional functions written by M. Ma
+# Functions required to run the FeSP model.
+# FeSPmodel function written by Lubos Polerecky, 17-04-2022.
+# Additional functions written by Mingkai Ma, revised by LP.
 
 # model units:
 # concentrations in mM
 # rates in mM/min
-# rate constants: see code below
+# rate constants: 1/mM/min or 1/min, see code below
 
 # model function (to calculate dc/dt)
 FeSPmodel <- function(t, state, parms) {
@@ -44,7 +44,7 @@ FeSPmodel <- function(t, state, parms) {
     Rligex.fast <- kligex.fast^y * Pads.fast * S^y # mM P min-1
     Rligex.slow <- kligex.slow^y * Pads.slow * S^y # mM P min-1
     RPdes.term  <- ifelse(FeOOH<0.01, 0,
-                         R * (Pads.fast+Pads.slow)/FeOOH)
+                         R * (Pads.fast+Pads.slow)/FeOOH) * Pstoi
     RPdes.stoi  <- RPdes.term               # mM P min-1
     Sinflow     <- D * Sin                  # mM S min-1
     Soutflow    <- D * S                    # mM S min-1
@@ -60,11 +60,11 @@ FeSPmodel <- function(t, state, parms) {
     dPads.fast.dt <- ( RPads * x.fast      
                        - RPdes.fast 
                        - Rligex.fast 
-                       - ifelse(FeOOH<1e-2, 0, R*Pads.fast/FeOOH) )
+                       - ifelse(FeOOH<1e-2, 0, R*Pads.fast/FeOOH) * Pstoi )
     dPads.slow.dt <- ( RPads * (1-x.fast)  
                        - RPdes.slow 
                        - Rligex.slow 
-                       - ifelse(FeOOH<1e-2, 0, R*Pads.slow/FeOOH) )
+                       - ifelse(FeOOH<1e-2, 0, R*Pads.slow/FeOOH) * Pstoi )
 
     list(c(dFe.dt, dS.dt, dSads.dt, dP.dt, dPads.fast.dt, dPads.slow.dt),
 
@@ -82,7 +82,7 @@ FeSPmodel <- function(t, state, parms) {
   })
 }
 
-#convert the model function to a character string, later parse
+#convert the model function to a character string, later parse (MM)
 FeSPmodel_string <- deparse(expr = FeSPmodel)
 
 # calculate initial state from the parameters
@@ -101,12 +101,13 @@ get.state.ini <- function(parms){
 }
 
 # update dataset-specific parameters
-update.pars <- function(parms, ind=1, FeOOH.ini=1, P.ini=1, 
-                        Pads.ini=1, x.fast=1){
-  parms$FeOOH.ini <- FeOOH.ini[ind]
-  parms$P.ini     <- P.ini    [ind]
-  parms$Pads.ini  <- Pads.ini [ind]
-  parms$x.fast    <- x.fast   [ind]
+update.pars <- function(parms, ind=1, FeOOH.ini=0, P.ini=0, 
+                        Pads.ini=0, x.fast=0, PS_interference=0){
+  parms$FeOOH.ini       <- FeOOH.ini[ind]
+  parms$P.ini           <- P.ini    [ind]
+  parms$Pads.ini        <- Pads.ini [ind]
+  parms$x.fast          <- x.fast   [ind]
+  parms$PS_interference <- PS_interference[ind]
   return(parms)
 }
 
@@ -139,7 +140,12 @@ get.mfrow <- function(w=1){
 importdata <- function(data_choice=1, data_folder){
   # load the data from a specific file
   input_file  <- paste(data_folder, data_files[data_choice], ".csv", sep="")
-  data <- read.csv(file = input_file)
+  if (file.access(input_file) == -1){
+    cat("File", input_file, "cannot be read. Output empty.\n")
+    data = NULL
+  } else {
+    data <- read.csv(file = input_file)
+  }
   return( data.frame( data ) )
 }
 
@@ -170,14 +176,18 @@ add_simulation_column <- function(df, simulation) {
 
 # apply the interference in the measured P based on S in the solution (LP)
 add_PS_interference <- function(o, parms){
-  o[, "P"] <- o[, "P"] + o[, "S"] * parms["PS_interference"]
+  o[, "P"] <- o[, "P"] + o[, "S"] * parms$PS_interference
   return(o)
 }
 
-# Units of the state variables and rates are M and M/min, but it is better to
-# present them in uM and uM/min, respectively. (LP)
-convert_units <- function(o){
+# Sometimes it is better to present the results in different units.
+# Use fac=1e3 to convert from mM to uM and mM/min to uM/min.
+convert_units <- function(o, fac=1){
   # everything except column1 = time
-  o[, -1] <- o[, -1] * 1e6
+  if(colnames(o)[1] == 'time')
+    o[, -1] <- o[, -1] * fac
+  else
+    # everything if there is no time column
+    o <- o * fac
   return(o)
 }

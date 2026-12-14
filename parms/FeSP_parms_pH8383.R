@@ -25,7 +25,8 @@ default.pars <- list(
   Pads.ini        = 0.0,
   x.fast          = 0.3,
   S.ini           = 0,
-  Sads.ini        = 0
+  Sads.ini        = 0,
+  Pstoi           = 1
 )
 
 # data-specific values for specific parameters (limit to max of 5!)
@@ -33,5 +34,6 @@ FeOOH.ini <- c(0, 9.4, 9.6, 9.5, 8.5)
 P.ini     <- c(0, 0, 0, 0.0125, 0.0045)
 Pads.ini  <- c(0, 0, 0, 0.065, 0.055)
 x.fast    <- c(0, 0, 0, 0.400, 0.400)
+PS_interference <- c(0, 0, 0, 0.0008, 0.0008)
 
 outtimes    <- seq(from = 0, to = 450, length.out = 250)  # time in minutes

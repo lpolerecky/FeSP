@@ -1,6 +1,27 @@
-# Shiny interface for the FeSP model
-# written by Mingkai Ma
-# modifications by L. Polerecky
+# An R-script for running the FeSP model as a Shiny app. 
+# Written by Mingkai Ma, 20-09-2024.
+# Updates by Lubos Polerecky, 14-Dec-2026
+
+# 1. Adjust couple of run-time settings, including the DATA_FOLDER,
+# OUTPUT_FOLDER, and the filename with the model parameters.
+# 2. Run the script by entering this command in the console:
+# source("FeSP_ShinyApp.R")
+
+# folder with input experimental data (absolute path)
+DATA_FOLDER   <- "/Users/Poler001/3_github/FeSP/data/"
+
+# folder for storing the csv output (absolute path)
+OUTPUT_FOLDER <- "/Users/Poler001/Desktop/FeSP/"
+
+# External file with model parameters (this can be changed depending on the
+# datasets we want to analyze).
+fname.par <- "parms/FeSP_parms_pH7373.R"
+#fname.par <- "parms/FeSP_parms_pH7383.R"
+#fname.par <- "parms/FeSP_parms_pH8373.R"
+#fname.par <- "parms/FeSP_parms_pH8383.R"
+#fname.par <- "parms/FeSP_parms_buffer.R"
+
+## NO NEED TO MAKE CHANGES BELOW HERE
 
 require(deSolve)
 require(shiny)
@@ -9,31 +30,18 @@ require(here)
 require(shinyAce)
 require(dplyr)
 
-# folder with input experimental data (absolute path)
-DATA_FOLDER   <- "/Users/Poler001/3_github/FeSP/data/"
-
-# folder for storing the csv output (absolute path)
-OUTPUT_FOLDER <- "/Users/Poler001/Desktop/FeSP/"
-
-# load functions from an external file (to keep things tidy)
-source("fun/FeSP_functions.R")
-
-# load parameters from an external file (this can be changed depending on the
-# datasets we want to analyze)
-# source("par/FeSP_parms_pH7373.R")
-# source("par/FeSP_parms_pH7383.R")
-# source("par/FeSP_parms_pH8373.R")
-# source("par/FeSP_parms_pH8383.R")
- source("par/FeSP_parms_buffer.R")
-
-## NO NEED TO CHANGE BELOW HERE
-
 # define colors and symbols used in the graphs
 cols = c('#ee9900', '#00a4da', '#34caea', 
          '#c13d40', '#dc8d8d', '#666666',
          '#f1b69d', '#b5bceb', '#96dab8',
          '#c1865d', '#858cbb', '#56aa88')
 pchs = c(2,1,1,16,16)
+
+# load functions from an external file (to keep things tidy)
+source("fnc/FeSP_functions.R")
+
+# load model parameters from an external file
+source(fname.par)
 
 # generate 5 parameter lists with default values and dataset-specific values
 pars1 <- update.pars(default.pars, ind=1, 
@@ -413,6 +421,7 @@ server <- function(input, output) {
     # generate command to display the data
     PLOT_OUT     <- c("out1", "out2", "out3", "out4", "out5")
     PLOT_OPTIONS <- c("which=w, mfrow = get.mfrow(w)",
+                      "xlab = 'time (min)'",
                       "obs = OBS", # include experimental data
                       "obspar = list(col=cols[ind], pch=pchs[ind])",
                       "lwd = 3, las = 1, lty = 1, col=cols[ind]",
