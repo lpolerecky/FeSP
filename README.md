@@ -1,33 +1,46 @@
----
-README
-Date: 14-Dec-2026
+# FeSP model
 
-FeSP model
+**FESP** is a simple model for predicting the release of adsorbed phosphate accompanying the reaction of lepidocrocite (gamma-FeOOH) with dissolved sulfide. It is described in a manuscript authored by Mingkai Ma, Lubos Polerecky and Thilo Behrends, which is currently in preparation.
 
-This repository contains the model and data described in the manuscript entitled "Kinetics of the release of adsorbed phosphate accompanying the reaction of lepidocrocite (gamma-FeOOH) with dissolved sulfide", authored by Mingkai Ma, Lubos Polerecky and Thilo Behrends.
+## Contents of this repository
 
-Contents
+- `FeSP_Rscript.R`: An R-script for running the model from a command-line.
+- `FeSP_ShinyApp.R`: An R-script for running the FeSP model as a Shiny app.
 
-data/: Folder with experimental datasets.
-fnc/: Folder with functions required to run the model.
-parms/: Folder with files defining model parameters. 
-examples/: Folder with images showing examples of model output.
+- `data/`: Folder with experimental data.
+- `fnc/`: Folder with functions required to run the model.
+- `parms/`: Folder with files defining model parameters.
+- `examples/`: Folder with images showing examples of model output.
 
-FeSP_Rscript.R: An R-script for running the model from a command-line.
-FeSP_ShinyApp.R: An R-script for running the FeSP model as a Shiny app.
+## Prerequisites
 
-Prerequisites
+You will need *R* and *Rstudio* to run the FeSP model. Additionally, several *R* packages are required, including *deSolve*, *readr*, *tidyr*, *ggplot2*, *patchwork*, *shiny*, *shinyWidgets*, *shinyAce*, *here*, *dplyr*, and any dependencies.
 
-Ensure that you have both *R* and *Rstudio* installed on your device. Additionally, several *R* packages are required, including *deSolve*, *tidyr*, *ggplot2*, *patchwork*, *shiny*, *shinyWidgets*, *shinyAce*, *here*, *dplyr*, and any dependencies. Make sure to install and configure these packages before attempting to run the FeSP model.
+## Running the model
 
-Running the Code
+1. Open `FeSP_Rscript.R` or `FeSP_ShinyApp.R` in *Rstudio*.
 
-1. Open FeSP_Rscript.R or FeSP_ShinyApp.R in Rstudio.
-2. Adjust couple of run-time settings, as instructed.
+2. Adjust couple of run-time settings (e.g., input or output folders), as instructed in the code.
+
 3. Run the scripts by clicking on the "Run" or "Run App" button.
 
-Support
+## Examples of the model output
+
+### Command-line
+
+<p align="center">
+  <img src="examples/7373_cli.png">
+</p>
+
+### Shiny app
+
+<p align="center">
+  <img src="examples/7373_shiny.png">
+</p>
+
+
+## Support
 
 Please contact the authors for any queries or issues:
 
-Lubos Polerecky, Mingkai Ma or Thilo Behrends, Utrecht University
+Lubos Polerecky, Mingkai Ma & Thilo Behrends, Utrecht University

@@ -14,10 +14,10 @@ source("fnc/FeSP_functions.R")
 
 # External file with model parameters (this can be changed depending on the
 # datasets we want to analyze).
-fname.par <- "parms/FeSP_parms_pH7373.R"; dataset <- 7373
-#fname.par <- "parms/FeSP_parms_pH7383.R"; dataset <- 7383
-#fname.par <- "parms/FeSP_parms_pH8373.R"; dataset <- 8373
-#fname.par <- "parms/FeSP_parms_pH8383.R"; dataset <- 8383
+fname.par <- "parms/FeSP_parms_pH7373.R"
+#fname.par <- "parms/FeSP_parms_pH7383.R"
+#fname.par <- "parms/FeSP_parms_pH8373.R"
+#fname.par <- "parms/FeSP_parms_pH8383.R"
 
 # Settings or flags for plotting results
 reactor <- c(1,2,3,4,5)
@@ -25,16 +25,17 @@ reactor <- c(1,2,3,4,5)
 # Specify which results you want to display.
 # Separated based on figures in the manuscript.
 plot_Fig2   <- TRUE
-plot_Fig4   <- TRUE
-plot_Fig5   <- TRUE
-plot_FigS8  <- TRUE
-plot_FigS9  <- TRUE
-plot_FigS10 <- TRUE
-plot_FigS11 <- TRUE
+plot_Fig4   <- FALSE
+plot_Fig5   <- FALSE
+plot_FigS8  <- FALSE
+plot_FigS9  <- FALSE
+plot_FigS10 <- FALSE
+plot_FigS11 <- FALSE
 
 ### NO NEED TO MAKE CHANGES BELOW HERE
 
 require(deSolve)
+library(readr)
 
 # load model parameters from an external file
 source(fname.par)
@@ -45,6 +46,9 @@ cols = c('#ee9900', '#00a4da', '#34caea',
          '#f1b69d', '#b5bceb', '#96dab8',
          '#c1865d', '#858cbb', '#56aa88')
 pchs = c(2,1,1,16,16)
+
+# extract dataset ID
+dataset <- parse_number(fname.par)
 
 # allocate space for expdata and model output
 EXPDATA <- vector("list", length(reactor))
