@@ -1,6 +1,6 @@
 # FeSP model
 
-**FESP** is a simple model for predicting the release of adsorbed phosphate accompanying the reaction of lepidocrocite (gamma-FeOOH) with dissolved sulfide. It is described in a manuscript authored by Mingkai Ma, Lubos Polerecky and Thilo Behrends, which is currently in preparation.
+**FeSP** is a simple model for predicting the release of adsorbed phosphate accompanying the reaction of lepidocrocite (gamma-FeOOH) with dissolved sulfide. It is described in a manuscript authored by Mingkai Ma, Lubos Polerecky and Thilo Behrends, which is currently in preparation.
 
 ## Contents of this repository
 
@@ -29,13 +29,13 @@ You will need *R* and *Rstudio* to run the FeSP model. Additionally, several *R*
 ### Command-line
 
 <p align="center">
-  <img src="examples/7373_cli.png">
+  <img width="400" src="examples/7373_cli.png">
 </p>
 
 ### Shiny app
 
 <p align="center">
-  <img src="examples/7373_shiny.png">
+  <img width="600" src="examples/7373_shiny.png">
 </p>
 
 
